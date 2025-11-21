@@ -1,0 +1,12 @@
+reset
+rm -rf.venv
+rm .python-version
+rm uv.lock
+uv sync
+
+CREATE MIGRATION
+source .venv/___/activate
+Flask db init
+Flask db migrate -m "Flask Migration"
+flask db upgrade
+

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        .red{
+            background-color: rgb(234, 134, 134);
+        }
+    </style>
+</head>
+<body>
+    <h1>Login</h1>
+    {% if erros %}
+        {% for error in erros %}
+            <p style="color: red;">{{error}}</p>
+        {% endfor %}
+    {% endif %}
+    <form method="post">
+        {{form.hidden_tag()}}
+        <div>
+            {{form.username.label}}
+            {{form.username(class="red")}}
+        </div>
+        <div>
+            {{form.password.label}}
+            {{form.password}}
+        </div>
+        <div>
+            {{form.remember.label}}
+            {{form.remember}}
+        </div>
+        <div>
+            {{form.submit}}
+        </div>
+    </form>
+</body>
+</html>
