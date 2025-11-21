@@ -1,42 +1,51 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up</title>
-</head>
-<body>
+{% extends "base.html" %}
+
+{% block title %}Sign Up - Instagram Clone{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h1>Create Account</h1>
+        <p>Join us today and start sharing your moments</p>
+    </div>
+
     {% if msg %}
-    <p style="color: lightgreen; background-color: gray;">{{ msg }}</p>
+        <div class="success-message">{{ msg }}</div>
     {% endif %}
+
     <form action="" method="post">
         {{ form.hidden_tag() }}
-        <h1>Sign Up</h1>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ex, hic.</p>
-
-        <div>
+        
+        <div class="form-group">
             {{ form.username.label }}
-            {{ form.username }}
+            {{ form.username(class="form-control") }}
         </div>
-        <div>
+        
+        <div class="form-group">
             {{ form.fullname.label }}
-            {{ form.fullname }}
+            {{ form.fullname(class="form-control") }}
         </div>
-        <div>
+        
+        <div class="form-group">
             {{ form.password.label }}
-            {{ form.password }}
+            {{ form.password(class="form-control") }}
         </div>
-        <div>
+        
+        <div class="form-group">
             {{ form.confirm.label }}
-            {{ form.confirm }}
+            {{ form.confirm(class="form-control") }}
         </div>
-        <div>
-            {{ form.agreement.label }}
+        
+        <div class="checkbox-group">
             {{ form.agreement }}
+            {{ form.agreement.label }}
         </div>
-        <div>
-            {{ form.submit }}
-        </div>
+        
+        <button type="submit" class="submit-btn">{{ form.submit.label.text or 'Sign Up' }}</button>
     </form>
-</body>
-</html>
+
+    <div style="text-align: center; margin-top: 1.5rem; color: var(--text-light);">
+        <p>Already have an account? <a href="{{ url_for('auth.login') }}" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">Login</a></p>
+    </div>
+</div>
+{% endblock %}

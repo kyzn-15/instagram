@@ -1,11 +1,46 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profile</title>
-</head>
-<body>
-    <h1>Welcome, {{current_user.fullname}}</h1>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Profile - Instagram Clone{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-header">
+        <h1>👋 Welcome, {{ current_user.fullname }}</h1>
+        <p style="color: var(--text-light); font-size: 1.1rem;">@{{ current_user.username }}</p>
+    </div>
+
+    <div class="profile-content">
+        <div class="profile-card">
+            <h3>📋 Account Information</h3>
+            <p><strong>Username:</strong> {{ current_user.username }}</p>
+            <p><strong>Full Name:</strong> {{ current_user.fullname }}</p>
+        </div>
+
+        <div class="profile-card">
+            <h3>⚙️ Account Actions</h3>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                <a href="{{ url_for('auth.reset') }}" class="btn btn-secondary">Change Password</a>
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-primary">Logout</a>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <h3>📊 Quick Stats</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2rem; font-weight: bold; color: var(--primary-color);">0</div>
+                    <div style="color: var(--text-light);">Posts</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2rem; font-weight: bold; color: var(--primary-color);">0</div>
+                    <div style="color: var(--text-light);">Followers</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2rem; font-weight: bold; color: var(--primary-color);">0</div>
+                    <div style="color: var(--text-light);">Following</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,39 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <style>
-        .red{
-            background-color: rgb(234, 134, 134);
-        }
-    </style>
-</head>
-<body>
-    <h1>Login</h1>
+{% extends "base.html" %}
+
+{% block title %}Login - Instagram Clone{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h1>Welcome Back</h1>
+        <p>Login to your account to continue</p>
+    </div>
+
     {% if erros %}
         {% for error in erros %}
-            <p style="color: red;">{{error}}</p>
+            <div class="error-message">{{ error }}</div>
         {% endfor %}
     {% endif %}
+
     <form method="post">
-        {{form.hidden_tag()}}
-        <div>
-            {{form.username.label}}
-            {{form.username(class="red")}}
+        {{ form.hidden_tag() }}
+        
+        <div class="form-group">
+            {{ form.username.label }}
+            {{ form.username(class="form-control") }}
         </div>
-        <div>
-            {{form.password.label}}
-            {{form.password}}
+        
+        <div class="form-group">
+            {{ form.password.label }}
+            {{ form.password(class="form-control") }}
         </div>
-        <div>
-            {{form.remember.label}}
-            {{form.remember}}
+        
+        <div class="checkbox-group">
+            {{ form.remember }}
+            {{ form.remember.label }}
         </div>
-        <div>
-            {{form.submit}}
-        </div>
+        
+        <button type="submit" class="submit-btn">{{ form.submit.label.text or 'Login' }}</button>
     </form>
-</body>
-</html>
+
+    <div style="text-align: center; margin-top: 1.5rem; color: var(--text-light);">
+        <p>Don't have an account? <a href="{{ url_for('main.signup') }}" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">Sign Up</a></p>
+        <p style="margin-top: 0.5rem;"><a href="{{ url_for('auth.reset') }}" style="color: var(--text-light); text-decoration: none;">Forgot Password?</a></p>
+    </div>
+</div>
+{% endblock %}
